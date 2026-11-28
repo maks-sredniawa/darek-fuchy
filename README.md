@@ -58,7 +58,7 @@ The values Darek knows today:
 
 | List | Values |
 | --- | --- |
-| `action` | `speak` (needs a `reply`), `weather` (needs `internet`). `call` and `update_fuchy` are Darek's own and refused here. |
+| `action` | `speak` (needs a `reply`), `weather` (needs `internet` and sends `chosen_city`). `call` and `update_fuchy` are Darek's own and refused here. |
 | `permissions` | `internet`; `call` is Darek's own |
 | `sends` | `chosen_city`, the city the user chose when switching the fucha on |
 
@@ -69,7 +69,7 @@ The values Darek knows today:
 - `format` is 1, `language` is `pl`, every key is known and every value has the right type;
 - `id` matches `[a-z0-9][a-z0-9-]{0,63}`, is not `darek` (Darek's own) and equals its folder's name;
 - every `action`, `permission` and `sends` value is on Darek's lists, and every action's permission
-  is declared;
+  and every value it sends are declared (`weather` needs `internet` and `chosen_city`);
 - every address is HTTPS to one exact host, with no user, port, query or fragment;
 - every `speak` Command has a non-blank `reply`, and every phrase has words;
 - no phrase holds a cancel word (*stop*, *anuluj*);
