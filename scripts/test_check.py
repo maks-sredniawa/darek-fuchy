@@ -121,6 +121,12 @@ class RefusalsTest(unittest.TestCase):
         self.assertEqual(kinds(check.refusals(fucha(permissions=[]), KNOWS_ALL)), ["undeclared"])
         self.assertEqual(check.refusals(fucha(permissions=[], commands=[speak("hej")]), KNOWS_ALL), [])
 
+    def test_every_action_declares_what_it_sends(self):
+        self.assertEqual(kinds(check.refusals(fucha(sends=[]), KNOWS_ALL)), ["undeclared_value"])
+        self.assertEqual(kinds(check.refusals(fucha(sends=["location"]), KNOWS_ALL)), ["unknown_sent_value", "undeclared_value"])
+        self.assertEqual(kinds(check.refusals(fucha(permissions=[], sends=[]), KNOWS_ALL)), ["undeclared", "undeclared_value"])
+        self.assertEqual(check.refusals(fucha(sends=[], commands=[speak("hej")]), KNOWS_ALL), [])
+
     def test_own_only_actions(self):
         call = {"id": "g", "phrase": "otwórz garaż", "action": "call", "reply": "Otwieram."}
         update = {"id": "u", "phrase": "zaktualizuj fuchy", "action": "update_fuchy"}

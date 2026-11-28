@@ -39,13 +39,14 @@ HOST = re.compile(r"[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])
 class Action:
     needs: str | None
     own_only: bool = False
+    sends: str | None = None
     reply: bool = True
 
 
 ACTIONS = {
     "speak": Action(needs=None),
     "call": Action(needs="call", own_only=True),
-    "weather": Action(needs="internet", reply=False),
+    "weather": Action(needs="internet", sends="chosen_city", reply=False),
     "update_fuchy": Action(needs=None, own_only=True, reply=False),
 }
 PERMISSIONS = ("call", "internet")
@@ -221,6 +222,7 @@ def refusals(source: dict, knows: Callable[[str], bool], bundled: bool = False) 
     for p in permissions:
         if p not in PERMISSIONS:
             out.append(Problem("unknown_permission", f"permission {p!r} needs a newer Darek"))
+    sent = [s for s in source.get("sends", []) if s in SENT_VALUES]
     for s in source.get("sends", []):
         if s not in SENT_VALUES:
             out.append(Problem("unknown_sent_value", f"sent value {s!r} needs a newer Darek"))
@@ -235,6 +237,8 @@ def refusals(source: dict, knows: Callable[[str], bool], bundled: bool = False) 
         else:
             if action.needs is not None and action.needs not in declared:
                 out.append(Problem("undeclared", f"command {c['id']!r}: action {c['action']!r} needs the {action.needs!r} permission declared"))
+            if action.sends is not None and action.sends not in sent:
+                out.append(Problem("undeclared_value", f"command {c['id']!r}: action {c['action']!r} sends {action.sends!r}, which 'sends' must declare"))
             if action.own_only and not bundled:
                 out.append(Problem("own_only", f"command {c['id']!r}: action {c['action']!r} is Darek's own only"))
             reply, feminine = c.get("reply"), c.get("reply_feminine")
