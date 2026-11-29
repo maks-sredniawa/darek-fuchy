@@ -45,7 +45,7 @@ class Action:
 
 ACTIONS = {
     "speak": Action(needs=None),
-    "call": Action(needs="call", own_only=True),
+    "call": Action(needs="call"),
     "weather": Action(needs="internet", sends="chosen_city", reply=False),
     "update_fuchy": Action(needs=None, own_only=True, reply=False),
 }
