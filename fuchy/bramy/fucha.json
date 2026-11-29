@@ -4,7 +4,7 @@
   "version": 1,
   "language": "pl",
   "name": "Bramy",
-  "description": "Darek otwiera garaż i furtkę, dzwoniąc do ich sterowników GSM. Numery wpisujesz sam.",
+  "description": "Darek otwiera garaż i furtkę, dzwoniąc do ich sterowników GSM. Numery wpisujesz w Darku.",
   "author": "MaksForge",
   "profanity": false,
   "permissions": ["call"],
