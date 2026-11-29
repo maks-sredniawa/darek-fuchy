@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "id": "bramy",
+  "version": 1,
+  "language": "pl",
+  "name": "Bramy",
+  "description": "Darek otwiera garaż i furtkę, dzwoniąc do ich sterowników GSM. Numery wpisujesz sam.",
+  "author": "MaksForge",
+  "profanity": false,
+  "permissions": ["call"],
+  "commands": [
+    { "id": "garage", "phrase": "otwórz garaż", "action": "call", "reply": "Otwieram garaż.", "decoys": ["zamknij", "garażu", "bagażnik"] },
+    { "id": "wicket", "phrase": "otwórz furtkę", "action": "call", "reply": "Otwieram furtkę.", "decoys": ["zamknij", "furtka", "kurtkę"] }
+  ]
+}

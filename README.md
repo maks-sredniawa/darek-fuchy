@@ -53,7 +53,7 @@ A Command's `phrase` is written without the name: Darek puts *Darek* or *Daria* 
 Persona the user chose. `reply` (and `reply_feminine`, for Daria) is what Darek says for the `speak`
 and `call` actions; `weather` builds its own answer. A fucha never carries a phone number: the user
 types one for each Command that calls when switching the fucha on, so any key holding one is refused
-like every other unknown key. Raise `version` on every change: it is how Darek tells an
+like every other unknown key. [`fuchy/bramy/fucha.json`](fuchy/bramy/fucha.json) is a fucha that calls. Raise `version` on every change: it is how Darek tells an
 update from the fucha he already has.
 
 The values Darek knows today:
