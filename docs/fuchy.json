@@ -2,6 +2,18 @@
   "format": 1,
   "fuchy": [
     {
+      "id": "bramy",
+      "version": 1,
+      "name": "Bramy",
+      "description": "Darek otwiera garaż i furtkę, dzwoniąc do ich sterowników GSM. Numery wpisujesz w Darku.",
+      "author": "MaksForge",
+      "profanity": false,
+      "actions": [
+        "call"
+      ],
+      "url": "https://maksforge.com/darek-fuchy/fuchy/bramy.darek"
+    },
+    {
       "id": "pogoda",
       "version": 1,
       "name": "Pogoda",
