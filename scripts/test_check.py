@@ -127,15 +127,29 @@ class RefusalsTest(unittest.TestCase):
         self.assertEqual(kinds(check.refusals(fucha(permissions=[], sends=[]), KNOWS_ALL)), ["undeclared", "undeclared_value"])
         self.assertEqual(check.refusals(fucha(sends=[], commands=[speak("hej")]), KNOWS_ALL), [])
 
-    def test_own_only_actions(self):
-        call = {"id": "g", "phrase": "otwórz garaż", "action": "call", "reply": "Otwieram."}
+    def test_update_fuchy_is_darek_own_only(self):
         update = {"id": "u", "phrase": "zaktualizuj fuchy", "action": "update_fuchy"}
-        self.assertEqual(kinds(check.refusals(fucha(permissions=["call"], commands=[call, update]), KNOWS_ALL)), ["own_only", "own_only"])
-        self.assertEqual(check.refusals(fucha(permissions=["call"], commands=[call, update]), KNOWS_ALL, bundled=True), [])
+        self.assertEqual(kinds(check.refusals(fucha(commands=[update]), KNOWS_ALL)), ["own_only"])
+        self.assertEqual(check.refusals(fucha(commands=[update]), KNOWS_ALL, bundled=True), [])
 
-    def test_call_without_its_permission_is_refused_twice(self):
-        call = {"id": "g", "phrase": "otwórz garaż", "action": "call", "reply": "Otwieram."}
-        self.assertEqual(kinds(check.refusals(fucha(permissions=[], commands=[call]), KNOWS_ALL)), ["undeclared", "own_only"])
+    def test_any_fucha_may_call(self):
+        call = {"id": "g", "phrase": "otwórz garaż", "action": "call", "reply": "Otwieram garaż."}
+        self.assertEqual(check.refusals(fucha(permissions=["call"], commands=[call]), KNOWS_ALL), [])
+
+    def test_call_needs_its_permission_and_a_reply(self):
+        call = {"id": "g", "phrase": "otwórz garaż", "action": "call"}
+        self.assertEqual(kinds(check.refusals(fucha(permissions=[], commands=[call]), KNOWS_ALL)), ["undeclared", "no_reply"])
+
+    def test_a_fucha_never_carries_a_number(self):
+        call = {"id": "g", "phrase": "otwórz garaż", "action": "call", "reply": "Otwieram garaż."}
+        for key in ("number", "numbers", "phone"):
+            with self.subTest(key=key):
+                carried = [
+                    fucha(permissions=["call"], commands=[call], **{key: "+48123456789"}),
+                    fucha(permissions=["call"], commands=[{**call, key: "+48123456789"}]),
+                ]
+                for source in carried:
+                    self.assertEqual(kinds(check.parse(json.dumps(source).encode())[1]), ["unreadable"])
 
     def test_addresses(self):
         good = ["https://api.open-meteo.com/v1/forecast", "https://maksforge.com", "https://a.example/", "https://a-b.example/x/y"]

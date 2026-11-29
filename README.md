@@ -51,15 +51,17 @@ The weather fucha, [`fuchy/pogoda/fucha.json`](fuchy/pogoda/fucha.json), is a co
 
 A Command's `phrase` is written without the name: Darek puts *Darek* or *Daria* in front, whichever
 Persona the user chose. `reply` (and `reply_feminine`, for Daria) is what Darek says for the `speak`
-action; `weather` builds its own answer. Raise `version` on every change: it is how Darek tells an
+and `call` actions; `weather` builds its own answer. A fucha never carries a phone number: the user
+types one for each Command that calls when switching the fucha on, so any key holding one is refused
+like every other unknown key. [`fuchy/bramy/fucha.json`](fuchy/bramy/fucha.json) is a fucha that calls. Raise `version` on every change: it is how Darek tells an
 update from the fucha he already has.
 
 The values Darek knows today:
 
 | List | Values |
 | --- | --- |
-| `action` | `speak` (needs a `reply`), `weather` (needs `internet` and sends `chosen_city`). `call` and `update_fuchy` are Darek's own and refused here. |
-| `permissions` | `internet`; `call` is Darek's own |
+| `action` | `speak` (needs a `reply`), `call` (needs `call` and a `reply`), `weather` (needs `internet` and sends `chosen_city`). `update_fuchy` is Darek's own and refused here. |
+| `permissions` | `call`, `internet` |
 | `sends` | `chosen_city`, the city the user chose when switching the fucha on |
 
 ## How a fucha is checked
@@ -71,7 +73,7 @@ The values Darek knows today:
 - every `action`, `permission` and `sends` value is on Darek's lists, and every action's permission
   and every value it sends are declared (`weather` needs `internet` and `chosen_city`);
 - every address is HTTPS to one exact host, with no user, port, query or fragment;
-- every `speak` Command has a non-blank `reply`, and every phrase has words;
+- every `speak` and `call` Command has a non-blank `reply`, and every phrase has words;
 - no phrase holds a cancel word (*stop*, *anuluj*);
 - every word of every phrase and Decoy is in the recogniser's model, `vosk-model-small-pl-0.22`, as
   Vosk silently drops a word its model does not know;
